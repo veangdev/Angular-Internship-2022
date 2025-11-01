@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <style> 
+        table{
+            width: 100%;
+            margin: auto;
+            text-align: center;
+        }
+        table, th , td {
+            border: 1px solid grey;
+            border-collapse: collapse;
+            padding: 10px;
+        }
+        
+        table tr:nth-child(odd) {
+            background-color: #f1f1f1;
+            
+        }
+        
+        table tr:nth-child(even) {
+            background-color: #ffffff;
+        }
+        h1{
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div ng-app="myApp" ng-controller="customersCtrl">
+      <div ng-include="'header.html'"></div>
+      <div style="display:flex;">
+        <div style="width:50%;display: flex;justify-content: end;" ng-include="'profile.html'"></div>
+        <div style="width:50%;" ng-include="'main.html'"></div>
+      </div>
+    </div>
+    
+    <script>
+    var app = angular.module('myApp', []);
+    app.controller('customersCtrl', function($scope, $http) {
+      $http.get("https://finalexamapi.herokuapp.com/api/teachers").then(function (response) {
+        $scope.names = response.data;
+        console.log($scope.names)
+      });
+      $scope.title = 'List of students';
+    });
+    </script>
+</html>

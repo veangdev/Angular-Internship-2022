@@ -1,0 +1,13 @@
+<div>
+  <h1>I am am id: {{ studentId }}</h1>
+  <h1>
+    <button type="button" class="btn btn-primary btn-sm mx-1" (click)="showOverview()">Overview</button>
+    <button type="button" class="btn btn-secondary btn-sm mx-1" (click)="showContact()">Contact</button>
+  </h1>
+  <router-outlet></router-outlet>
+</div>
+<div>
+  <button type="button" class="btn btn-primary btn-lg mx-1" (click)="getPrevuise()">Prevuise</button>
+  <button type="button" class="btn btn-secondary btn-lg mx-1" (click)="getNext()"> Next</button>
+  <button type="button" class="btn btn-success btn-lg mx-1" (click)="getToDepartments()"> Go back</button>
+</div>

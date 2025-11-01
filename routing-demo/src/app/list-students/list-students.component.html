@@ -1,0 +1,8 @@
+<ul class="list-group item">
+  <li class="list-group-item d-flex justify-content-between align-items-start" (click)="onSelect(item)" [class.bg-danger]= "onSelected(item)" [class.text-white]="onSelected(item)" *ngFor="let item of studentsInfos">
+    <div class="ms-2 me-auto">
+      <div class="fw-bold">{{ item.name }}</div>
+    </div>
+    <span class="badge bg-primary rounded-pill">{{ item.id }}</span>
+  </li>
+</ul>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<body>
+
+<!-- <div ng-app="myApp" ng-controller="myCtrl">  -->
+
+<h1>Today's welcome message is:</h1>
+<div style ="padding-bottom: 10px;width:60%; margin:auto;">
+   <div ng-repeat="item in users" style ="background:rgb(236, 239, 236);border-radius: 10px;">
+        <h2 style=" width:20px;height: 20px;border-radius: 50%; padding: 5px; background: purple; color:white; display: flex;justify-content: center; align-items: center;">{{item.id }}</h2>
+      <div style="display:flex;justify-content: space-between">
+        <div style="width: 50%;">
+            <img src="{{ item.profile }}" alt="" width="100" height="100">
+        </div>
+
+        <div  style="width: 50%;">
+            <h1>{{ item.firstname }} {{ item.lastname }}</h1>
+            <h2>{{ item.position }}</h2>
+        </div>
+      </div>
+   </div>
+</div>
+
+</div>
+<p>The $http service requests a page on the server, and the response is set as the value of the "myWelcome" variable.</p>
+
+<script>
+// var app = angular.module('myApp', []);
+app.controller('myCtrl', function($scope, $http) {
+    // First Year.
+//   $http.get("https://finalexamapi.herokuapp.com/api/teachers")
+//   .then(function(response) {
+//       $scope.users = response.data;
+//   });
+
+// SECOND WAYS
+  $http({
+    method : "GET",
+      url : "https://finalexamapi.herokuapp.com/api/teachers"
+  }).then(function mySuccess(response) {
+    $scope.users = response.data;
+  }, function myError(response) {
+    alert('The api not found.')
+  });
+});
+</script>
+
+</body>
+</html>

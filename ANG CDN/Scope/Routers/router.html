@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+<head>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            font-family: sans-serif;
+        }
+        a{
+            text-decoration: none;
+            color: white;
+            margin: 10px;
+            font-size: 2rem;
+        }
+        nav{
+            background: purple;
+            padding: 30px;
+            width: 100%;
+        }
+        #main{
+            color: orange;
+        }
+        #banana{
+            color: orange;
+        }
+        #tomato{
+            color: orange;
+        }
+
+        /* __Tables____ */
+        table{
+            width: 100%;
+            margin: auto;
+        }
+        table, th , td {
+        border: 1px solid grey;
+        border-collapse: collapse;
+        padding: 10px;
+        }
+        
+        table tr:nth-child(odd) {
+        background-color: #f1f1f1;
+        }
+        
+        table tr:nth-child(even) {
+        background-color: #ffffff;
+        }
+    </style>
+</head>
+
+<body ng-app="myApp">
+<nav>
+    <a href="#/!">Profiles</a>
+    <a href="#!table">Tables</a>
+    <a href="#!london">City 1</a>
+    <a href="#!paris">City 2</a>
+</nav>
+<div ng-view style="padding: 10px;"></div>
+
+<script>
+var app = angular.module("myApp", ["ngRoute"]);
+app.config(function($routeProvider) {
+    $routeProvider
+    .when("/", {
+        templateUrl : "main.html",
+        controller : "myCtrl"
+    })
+    .when("/london", {
+        templateUrl : "london.html",
+        controller : "londonCtrl"
+    })
+    .when("/paris", {
+        templateUrl : "tabless.html",
+        controller : "parisCtrl"
+    })
+    .when("/table", {
+        templateUrl : "tabless.html",
+        controller : "tableCtrl"
+    });
+});
+
+// GET FROM LONDON PAGE
+app.controller("londonCtrl", function ($scope) {
+    $scope.msg = "I love London";
+});
+// GET FROM PARIS PAGE
+app.controller("parisCtrl", function ($scope) {
+    $scope.msg = "I love Paris";
+});
+// GET FROM MAIN PAGE
+app.controller('myCtrl', function($scope, $http) {
+  $http.get("https://finalexamapi.herokuapp.com/api/teachers")
+  .then(function(response) {
+      $scope.users = response.data;
+  });
+
+  $scope.onKeydown = function(event) {
+  if (event.key === "Enter") {
+    console.log(event);
+  }
+}
+});
+// GET TABLES
+app.controller('tableCtrl', function($scope, $http) {
+    $http.get("https://finalexamapi.herokuapp.com/api/students/2021a")
+    .then(function (response) 
+    {
+        $scope.names = response.data;
+    });
+});
+</script>
+
+</body>
+</html>

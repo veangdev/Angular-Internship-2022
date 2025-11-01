@@ -1,0 +1,52 @@
+<!--___nfIf____ -->
+<div *ngIf="false; then thenBlock; else elseBlock"></div>
+
+<ng-template #thenBlock>
+  <h1>Name is showed</h1>
+</ng-template>
+
+<ng-template #elseBlock>
+  <h2>
+    Name is hidden
+  </h2>
+</ng-template>
+<!-- ___ngSwitch____ -->
+<div [ngSwitch]="'pink'">
+  <div *ngSwitchCase="'yellow'">I am Yellow.</div>
+  <div *ngSwitchCase="'red'">I am Red</div>
+  <div *ngSwitchCase="'green'" >I am green</div>
+  <!-- <div *ngSwitchDefault="'green'" >No match Color here.</div> -->
+</div>
+<!-- ___ngFor___ -->
+<div *ngFor="let color of colors; index as e">
+   <h3>{{ e }} color : {{ color }}</h3>
+</div>
+
+
+<!-- Component Interaction + Pipes-->
+<hr>
+<div>
+
+  <h1>Hello my name is : {{ name | titlecase }}</h1>
+  <h1>Hello my name is : {{ name | slice:8 }}</h1> <!-- Start point-->
+  <h1>Hello my name is : {{ name | slice:0:8 }}</h1> <!-- 0 Start point and 8 is end point-->
+  <h1>Hello my name is : {{ colors | json }}</h1> <!-- Get json data-->
+  <hr>
+  <h1> {{ 5.678 | number:'1.2-3'}}</h1>
+  <h1> {{ 5.678 | number:'3.4-5'}}</h1>
+  <h1> {{ 5.678 | number:'3.1-2'}}</h1>
+
+  <h1> {{ 0.25 | percent}}</h1>
+
+  <h1> {{ 0.25 | currency}}</h1>
+  <h1> {{ 0.25 | currency:'EUR':'code'}}</h1>
+<hr>
+  <h1> {{ date }}</h1>
+  <h1> {{ date | date:'short'}}</h1>
+  <h1> {{ date | date:'shortDate'}}</h1>
+  <h1> {{ date | date:'shortTime'}}</h1>
+
+</div>
+<div>
+  <button (click)="fireEvent()" class="px-4 py-2 bg-primary text-white font-weight-bold">Send Event</button>
+</div>

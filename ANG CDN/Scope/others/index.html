@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src = "https://ajax.googleapis.com/ajax/libs/angularjs/1.3.14/angular.min.js"></script>
+</head>
+<body ng-app="myApp">
+
+    <p>The rootScope's favorite color:</p>
+    <h1>{{color}}</h1>
+    
+    <div ng-controller="myCtrl">
+      <p>The scope of the controller's favorite color:</p>
+      <h1>{{color}}</h1>
+    </div>
+    
+    <p>The rootScope's favorite color is still:</p>
+    <h1>{{color}}</h1>
+
+     <div ng-controller="myCtrl">
+        <p>The rootScope's favorite color is still:</p>
+        <h1>{{color}}</h1>
+     </div>
+    
+
+     <div ng-controller="myRoute">
+        <p>The rootScope's favorite color is still:</p>
+        <h1>{{color}}</h1>
+     </div>
+
+    <script>
+    var app = angular.module('myApp', []);
+
+    // Work all everywhere in HTML
+    app.run(function($rootScope) {
+      $rootScope.color = 'blue';
+    });
+     
+    app.controller('myCtrl', function($scope) {
+      $scope.color = "red";
+    });
+
+    app.controller('myRoute', function($scope) {
+      $scope.color = "Green";
+    });
+    </script>
+    </body>
+</html>

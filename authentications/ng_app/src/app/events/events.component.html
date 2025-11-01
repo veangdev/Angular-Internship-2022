@@ -1,0 +1,16 @@
+<div class="row mt-5 rounded-0 border-white bg-body">
+  <div class="card col-md-4 mb-3" *ngFor="let item of events ">
+    <!-- <div class="card text-center border-white"> -->
+      <div class="card-body">
+        <h5 class="card-title" > {{ item.title}} </h5>
+        <p class="card-text"> {{ item.name }}</p>
+        <a href="#" class="btn btn-danger"> Buy Tickets</a>
+      </div>
+
+      <div class="card-footer text-muted ">
+        {{ item.data | date:'shortDate'}}
+      </div>
+
+    <!-- </div> -->
+  </div>
+</div>

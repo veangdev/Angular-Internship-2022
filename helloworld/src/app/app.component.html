@@ -1,0 +1,13 @@
+
+ <!-- Highlight Card -->
+  <div class="container mt-4 ">
+    <h1 class="card bg-danger card-small p-4 text-white text-center" *ngIf="message !='';">{{  message | lowercase }}</h1>
+    <h1 class="card bg-danger card-small p-4 text-white text-center" *ngIf="message =='';">{{ title | uppercase}}</h1>
+    <div app-collapes></div>
+
+    <!-- Directive views -->
+    <div class="container card bg-danger p-3 text-white">
+      <app-directives (childEvent)="message = $event" [parentData]="name" ></app-directives>
+    </div>
+  </div>
+

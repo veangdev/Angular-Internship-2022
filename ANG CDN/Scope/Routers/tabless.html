@@ -1,0 +1,15 @@
+<div>
+  <h1>List Students Name</h1>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Full name</th>
+      <th>Class</th>
+    </tr>
+    <tr ng-repeat="name in names">
+      <td>{{ name.id }}</td>
+      <td>{{ name.firstname }} {{ name.lastname }}</td>
+      <td>{{ name.class }}</td>
+    </tr>
+  </table>
+</div>

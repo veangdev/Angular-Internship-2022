@@ -1,0 +1,29 @@
+<div class="container-fluat shadow-sm p-3 mb-5 bg-body rounded d-flex justify-contain-space-between">
+<div class="w-25 text-danger text-uppercase">
+  <h1>{{ title }}</h1>
+</div>
+<nav class="w-75 d-flex align-items-center text-larg">
+  <ul class="nav nav-pills card-header-pills ">
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/students" routerLinkActive="active">Students</a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/teachers" routerLinkActive="active">Teachers</a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/directors" routerLinkActive="active">directors</a>
+    </li>
+
+    <li class="nav-item">
+      <a class="nav-link" routerLink="/cooks" routerLinkActive="active">Register</a>
+    </li>
+
+  </ul>
+</nav>
+</div>
+<div class="container shadow-lg p-3 mb-5 bg-body rounded">
+  <router-outlet></router-outlet>
+  <!-- Routed views go here -->
+</div>
+
